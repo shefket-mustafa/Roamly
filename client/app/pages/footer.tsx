@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Footer() {
@@ -21,11 +22,23 @@ export default function Footer() {
                 <Link href="/footer/explore">Explore cities and countries</Link>
             </div>
 
-             <div className="flex flex-col">
+             <div className="flex flex-col items-center">
                 <span className="font-bold">Socials</span>
-                <Link href="/footer/weather">logo1</Link>
-                <Link href="/footer/travel-qa">logo1</Link>
-                <Link href="/footer/explore">logo1</Link>
+                <div className="flex gap-3 ">
+
+                <Link href="https://instagram.com">
+                <Image src="/icons/instagramicon.png" alt="img" width={30} height={30}/>
+
+                </Link>
+                <Link href="https://github.com/shefket-mustafa">
+                <Image src="/icons/githubIcon.png" alt="img" width={30} height={30}/>
+
+                </Link>
+                <Link href="https://www.linkedin.com/in/shefket-mustafa-81356a360/">
+                <Image src="/icons/linkedinIcon.png" alt="img" width={30} height={30}/>
+
+                </Link>
+                </div>
             </div>
 
             </section>

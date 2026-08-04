@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "./pages/header";
 import Footer from "./pages/footer";
 
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
