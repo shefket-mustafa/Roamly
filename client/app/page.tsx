@@ -6,6 +6,7 @@ import LandingExploreCard from "./components/landing/LandingExploreCard";
 import MoreAboutCard from "./components/landing/MoreAboutCard";
 import { FaSearch } from "react-icons/fa";
 import { IoFilterSharp } from "react-icons/io5";
+import ExploreEventsCard from "./components/landing/ExploreEventsCard";
 
 export default function Home() {
   return (
@@ -135,7 +136,40 @@ export default function Home() {
               </div>
           </div>
 
+          
+
         </div>
+
+        <div className="mt-8 flex gap-6">
+            <ExploreEventsCard
+              src="/images/travel-image1.webp"
+              description="Explore the Hidden Wonders of the World Adventure"
+              alt="Landing Exploration Image"
+              date="July 3 to 7"
+              location="Bangladesh"
+              price={400}
+              rating="4.8"
+            />
+            <ExploreEventsCard
+              src="/images/travel-image2.webp"
+              description="Embark on a Cultural Journey Across Stunning Landscapes"
+              alt="Landing Exploration Image"
+              date="July 10 to 12"
+              location="Alps"
+              price={320}
+              rating="4.7"
+            />
+            <ExploreEventsCard
+              src="/images/image3.jpg"
+              description="Discover Majestic Mountains and Breathtaking Views"
+              alt="Landing Exploration Image"
+              date="July 3 to 7"
+              location="Sahara desert"
+              price={450}
+              rating="4.9"
+            />
+          
+          </div>
       </section>
 
       </section>
