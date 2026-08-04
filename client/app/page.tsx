@@ -1,29 +1,144 @@
+import LeftArrow from "@/public/icons/left-arrow";
+import RightArrow from "@/public/icons/right-arrow";
 import Image from "next/image";
 import Link from "next/link";
+import LandingExploreCard from "./components/landing/LandingExploreCard";
+import MoreAboutCard from "./components/landing/MoreAboutCard";
+import { FaSearch } from "react-icons/fa";
+import { IoFilterSharp } from "react-icons/io5";
 
 export default function Home() {
   return (
-    
-    <section className="bg-white w-full flex-1 text-black flex flex-col pt-35 items-center gap-4">
+    <>
+      <section className="relative min-h-dvh w-full overflow-hidden">
+        <Image
+          src="/images/main-bg.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
 
+        <div className="absolute inset-0 bg-black/20" />
 
-      <h1 className="font-sans text-5xl font-bold">Plan unforgettable trips together.</h1>
+        <div className="relative z-10 flex min-h-dvh flex-col items-center justify-center gap-5 px-10 pt-24 text-center text-white">
+          <h1 className="max-w-7xl text-8xl">
+            Plan unforgettable trips together.
+          </h1>
 
+          <p className="max-w-2xl text-lg text-white/85">
+            Discover places, organise your itinerary and make decisions with
+            your travel group.
+          </p>
 
-      <p className="text-gray-500">
-        Discover places, organise your itinerary and make decisions with your
-        travel group.
-      </p>
+          <Link
+            href="/login"
+            className="rounded-full bg-emerald-700 px-10 py-4 font-bold text-white hover:bg-emerald-800"
+          >
+            Start planning
+          </Link>
+        </div>
+      </section>
 
-      <Link href="/login" className="py-4 px-12 rounded-4xl bg-emerald-700 text-white font-bold hover:bg-emerald-800">Start planning</Link>
+      <section className="w-full bg-white px-10 py-20 text-black ">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex items-center justify-between">
+            <h2 className="text-4xl font-bold">Popular destinations</h2>
 
-      <div className="flex gap-10 mt-20">
-        <Image className="rounded-lg" src={"/images/image1.webp"} alt="First Hero Image" width={300} height={200}/>
-        <Image className="rounded-lg" src={"/images/image3.jpg"} alt="Third Hero Image" width={300} height={200}/>
-        <Image className="rounded-lg" src={"/images/image2.jpg"} alt="Second Hero Image" width={300} height={200}/>
+            <div className="flex items-center gap-3 ">
+              <button aria-label="Previous destinations">
+                <LeftArrow />
+              </button>
+
+              <button aria-label="Next destinations">
+                <RightArrow />
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-8 flex gap-6">
+            <LandingExploreCard
+              src="/images/travel-image1.webp"
+              description="Argentine, Patagonia"
+              alt="Landing Exploration Image"
+              width={300}
+              height={420}
+              intention="Views"
+
+            />
+            <LandingExploreCard
+              src="/images/travel-image2.webp"
+              description="Amalfi Coast, Italy"
+              intention="Views"
+              alt="Landing Exploration Image"
+              width={300}
+              height={420}
+
+            />
+            <LandingExploreCard
+              src="/images/image3.jpg"
+              description="Cuala Lumpur"
+              intention="Culture"
+              alt="Landing Exploration Image"
+              width={300}
+              height={420}
+
+            />
+            <LandingExploreCard
+              src="/images/image3.jpg"
+              description="Cuala Lumpur"
+              intention="Food"
+              alt="Landing Exploration Image"
+              width={300}
+              height={420}
+
+            />
+          </div>
+        </div>
+      </section>
+      <section className="flex flex-col">
+
+      <div className="flex justify-between items-end px-20 mt-10">
+
+<div className="flex flex-col text-7xl ">
+  <p className="text-black">Get to know more</p>
+  <p className="text-gray-500">about Roamly</p>
+</div>
+<p className="max-w-1/3 text-gray-600">With a commitment to security and efficiency, our services ensure your financial transactions are seemless and secure</p>
       </div>
-      
-    </section>
 
+      <div className="flex gap-5 px-20 py-10 justify-between">
+
+      <MoreAboutCard value="234M" description="Supporting multiple currencies for travelers."/>
+      <MoreAboutCard value="768K" description="Gaining new travelers every new month."/>
+      <MoreAboutCard value="5.0" description="High ratings from satisfied users."/>
+      <MoreAboutCard value="$8.8B" description="Generating increased revenue consistently."/>
+
+      </div>
+
+      <section className="px-20 text-black">
+        <div className="flex justify-between">
+          <h1 className="text-4xl font-bold">Explore events</h1>
+
+          <div className="flex gap-5">
+
+            <div className="relative flex gap-2 items-center">
+            <FaSearch className="absolute left-4 top-1/3"/>
+          <input placeholder="Search by Location" className="border border-gray-400 rounded-full py-2 pl-9">
+          </input>
+            </div>
+
+              <div className="flex gap-3 justify-center items-center py-2 px-4 bg-emerald-700 hover:bg-emerald-800 rounded-full text-white">
+                <p>Filters</p>
+                <IoFilterSharp />
+              </div>
+          </div>
+
+        </div>
+      </section>
+
+      </section>
+    </>
   );
 }
